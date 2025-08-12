@@ -1,0 +1,19 @@
+includes:
+    - vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database
+        - routes
+        - tests
+    level: 8
+    tmpDir: build/phpstan
+    checkMissingIterableValueType: true
+    checkGenericClassInNonGenericObjectType: true
+    checkOctaneCompatibility: true
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\.*#'
+        - '#Property [^ ]+ does not accept null#'
+    parallel:
+        maximumNumberOfProcesses: 4
