@@ -23,6 +23,7 @@
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
+        "nunomaduro/larastan": "*",
         "pestphp/pest": "^3.8",
         "pestphp/pest-plugin-laravel": "^3.2",
         "rector/rector": "*"
@@ -63,6 +64,45 @@
         "test": [
             "@php artisan config:clear --ansi",
             "@php artisan test"
+        ],
+        "test:unit": [
+          "@php vendor/bin/pest --testsuite=Unit --colors=always"
+        ],
+        "test:feature": [
+          "@php vendor/bin/pest --testsuite=Feature --colors=always"
+        ],
+        "lint": [
+          "@php vendor/bin/pint --test"
+        ],
+        "format": [
+          "@php vendor/bin/pint"
+        ],
+        "cs:fixer:dry": [
+          "@php vendor/bin/php-cs-fixer fix --dry-run --diff"
+        ],
+        "cs:fixer:fix": [
+          "@php vendor/bin/php-cs-fixer fix"
+        ],
+        "stan": [
+          "@php vendor/bin/phpstan analyse --memory-limit=1G"
+        ],
+        "rector:dry": [
+          "@php vendor/bin/rector process --dry-run"
+        ],
+        "rector:fix": [
+          "@php vendor/bin/rector process"
+        ],
+        "check:all": [
+          "composer validate",
+          "@lint",
+          "@cs:fixer:dry",
+          "@stan",
+          "@test"
+        ],
+        "fix:all": [
+          "@format",
+          "@cs:fixer:fix",
+          "@rector:fix"
         ]
     },
     "extra": {
