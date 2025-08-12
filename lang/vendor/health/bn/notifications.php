@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 return [
     'laravel_health' => 'লারাভেল স্বাস্থ্য পরীক্ষা',
