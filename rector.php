@@ -26,11 +26,13 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
 
     $rectorConfig->sets([
-        LevelSetList::UP_TO_PHP_80,
-        SetList::CODE_QUALITY,
+        SetList::STRICT_BOOLEANS,
+        SetList::DEAD_CODE,
         SetList::EARLY_RETURN,
         SetList::TYPE_DECLARATION,
-        SetList::STRICT_BOOLEANS,
+        SetList::CODE_QUALITY,
+        SetList::CODING_STYLE,
+        LevelSetList::UP_TO_PHP_82
     ]);
 
     $rectorConfig->rules([
