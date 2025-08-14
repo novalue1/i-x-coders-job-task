@@ -36,6 +36,8 @@ interface ITaskRepository
 
     public function getRecentUserTasks(int $userId, int $limit = 10): Collection;
 
+    public function getRecentTasks(int $limit = 10): Collection;
+
     public function updateStatus(Task $task, string $status): Task;
 
     public function getTodaysTasks(int $userId = null): Collection;

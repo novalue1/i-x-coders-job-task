@@ -177,6 +177,11 @@ class TaskService
         return $this->taskRepository->getRecentUserTasks($userId, $limit);
     }
 
+    public function getRecentTasks(int $limit = 10): Collection
+    {
+        return $this->taskRepository->getRecentTasks($limit);
+    }
+
     public function getTasksStatistics(int $userId = null): array
     {
         return $this->taskRepository->getTasksStatistics($userId);

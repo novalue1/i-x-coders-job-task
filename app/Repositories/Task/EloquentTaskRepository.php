@@ -112,6 +112,14 @@ class EloquentTaskRepository implements ITaskRepository
             ->get();
     }
 
+    public function getRecentTasks(int $limit = 10): Collection
+    {
+        return Task::with('user:id,name,email')
+            ->latest()
+            ->limit($limit)
+            ->get();
+    }
+
     public function updateStatus(Task $task, string $status): Task
     {
         $task->update(['status' => $status]);
