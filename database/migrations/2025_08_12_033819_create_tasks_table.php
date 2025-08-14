@@ -14,6 +14,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->enum('status', ['pending', 'in-progress', 'completed'])->default('pending');
+            $table->enum('priority', ['low', 'medium', 'high'])->default('medium');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
